@@ -1,0 +1,22 @@
+# Data (large / downloadable)
+data/pmsData/
+data/synthetic/
+
+# Results: ignore bulk outputs, keep final figures
+results/*.npy
+results/*.npz
+results/tmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
