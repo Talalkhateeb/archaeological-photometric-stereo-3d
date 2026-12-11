@@ -12,6 +12,11 @@ def angular_error(n_est, n_gt, eps=1e-8):
     cos = np.clip((a * b).sum(axis=-1), -1.0, 1.0)
     return np.degrees(np.arccos(cos))
 
+def depth_error(z_est, z_gt, mask):
+    """MAE / RMSE after removing the unknown constant offset (integration is defined up to +c)."""
+    d = (z_est - z_gt)[mask]
+    d = d - d.mean()
+    return {"mae": float(np.abs(d).mean()), "rmse": float(np.sqrt((d**2).mean()))}
 
 def summarize(err_map, mask):
     """Mean / median / std of the error over object pixels only."""

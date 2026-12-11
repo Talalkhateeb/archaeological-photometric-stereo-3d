@@ -35,3 +35,20 @@ def show_inputs(images, n=6):
         ax[i].imshow(images[i], cmap="gray"); ax[i].axis("off"); ax[i].set_title(f"#{i + 1}")
     plt.tight_layout()
     plt.show()
+    
+def show_depth(z, mask, z_gt=None, title="", save_path=None):
+    zm = np.where(mask, z - z[mask].mean(), np.nan)
+    fig = plt.figure(figsize=(14, 5))
+    ax = fig.add_subplot(1, 3, 1); im = ax.imshow(zm, cmap="viridis"); ax.set_title("Depth map"); ax.axis("off")
+    fig.colorbar(im, ax=ax, fraction=0.046)
+    if z_gt is not None:
+        ax = fig.add_subplot(1, 3, 2)
+        e = np.where(mask, (z - z[mask].mean()) - (z_gt - z_gt[mask].mean()), np.nan)
+        im = ax.imshow(e, cmap="coolwarm", vmin=-3, vmax=3); ax.set_title("Depth error (px)"); ax.axis("off")
+        fig.colorbar(im, ax=ax, fraction=0.046)
+    ax = fig.add_subplot(1, 3, 3, projection="3d")
+    s = 4; X, Y = np.meshgrid(np.arange(z.shape[1])[::s], np.arange(z.shape[0])[::s])
+    ax.plot_surface(X, Y, zm[::s, ::s], cmap="viridis", linewidth=0); ax.invert_yaxis(); ax.set_title("3D view")
+    fig.suptitle(title); plt.tight_layout()
+    if save_path: fig.savefig(save_path, dpi=150, bbox_inches="tight")
+    plt.show()
